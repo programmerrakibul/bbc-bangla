@@ -5,20 +5,18 @@ const getEl = (selector, all = false) => {
     : document.querySelector(selector);
 };
 
+const newsContainer = getEl("#news-container");
+
 const clearContainer = (element) => {
   if (element) element.innerHTML = "";
 };
 
-const spinner = (bool) => {
-  const spin = getEl("#spinner");
-
-  if (!spin) return;
-
-  if (bool) {
-    spin.classList.replace("hidden", "flex");
-  } else {
-    spin.classList.replace("flex", "hidden");
-  }
+const spinner = () => {
+  newsContainer.innerHTML = `
+        <div class="col-span-full flex justify-center items-center">
+          <span class="loading loading-dots loading-xl"></span>
+        </div>
+  `;
 };
 
 // Fetching Categories
@@ -49,7 +47,7 @@ const addBorderBottom = (id) => {
 
 // Fetching Articles by Categories
 const loadArticles = async (id) => {
-  spinner(true);
+  spinner();
   try {
     const url = `https://news-api-fs.vercel.app/api/categories/${id}`;
     const response = await fetch(url);
@@ -66,9 +64,7 @@ const loadArticles = async (id) => {
     }
   } catch (error) {
     console.error("Error fetching articles:", error);
-  } finally {
-    spinner(false);
-  }
+  } 
 };
 
 // Showing Categories
@@ -96,7 +92,6 @@ const showCategories = (categories) => {
 
 // Showing News Articles
 const showArticles = (articles) => {
-  const newsContainer = getEl("#news-container");
   clearContainer(newsContainer);
 
   if (articles.length === 0) {
@@ -144,7 +139,4 @@ const showArticles = (articles) => {
 };
 
 loadArticles("main");
-// {
-//     "id": "main",
-//     "title": "মূলপাতা"
-// }
+
