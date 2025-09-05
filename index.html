@@ -25,7 +25,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
   <body
-    class="font-['Noto_Serif_Bengali'] text-base md:text-lg font-normal bg-slate-100 text-neutral-900"
+    class="font-['Noto_Serif_Bengali'] text-base md:text-lg font-normal bg-slate-100 text-neutral-900 min-h-screen"
   >
     <!-- Navbar Area -->
     <nav>
@@ -39,67 +39,32 @@
       <!-- Nav Links -->
       <div class="border-b border-b-gray-300">
         <ul
+          id="category-container"
           class="flex justify-start items-center gap-4 mt-2 container mx-auto px-4"
-        >
-          <li>
-            <a
-              href="#"
-              class="py-1.5 border-b-transparent hover:border-b-red-600 border-b-4 inline-block"
-              >মূলপাতা</a
-            >
-          </li>
-          <li>
-            <a
-              href="#"
-              class="py-1.5 border-b-transparent hover:border-b-red-600 border-b-4 inline-block"
-              >বিশ্ব</a
-            >
-          </li>
-          <li>
-            <a
-              href="#"
-              class="py-1.5 border-b-transparent hover:border-b-red-600 border-b-4 inline-block"
-              >রাজনীতি</a
-            >
-          </li>
-          <li>
-            <a
-              href="#"
-              class="py-1.5 border-b-transparent hover:border-b-red-600 border-b-4 inline-block"
-              >খেলাধুলা</a
-            >
-          </li>
-        </ul>
+        ></ul>
       </div>
     </nav>
 
     <!-- News Container -->
     <section class="mt-7">
       <div class="container mx-auto px-4 grid grid-cols-12 gap-5">
-        <section id="news-container" class="col-span-9 grid grid-cols-3 gap-3">
-          <div
-            class="shadow-md border border-gray-300 rounded-lg overflow-hidden"
-          >
-            <figure class="mb-4">
-              <img
-                src="https://ichef.bbci.co.uk/ace/ws/800/cpsprodpb/c05f/live/55cefe90-8985-11f0-84c8-99de564f0440.jpg.webp"
-                alt=""
-              />
-            </figure>
-            <div class="px-3.5 space-y-1">
-              <h4 class="text-xl font-bold">
-                ডাকসুর নারী প্রার্থীরা কেন এত সাইবার হেনস্তার শিকার হচ্ছেন?
-              </h4>
-              <span class="text-sm font-semibold opacity-50"
-                >৪ সেপ্টেম্বর ২০২৫</span
-              >
-            </div>
-          </div>
-        </section>
+        <div
+          id="spinner"
+          class="col-span-full hidden justify-center items-center"
+        >
+          <span class="loading loading-dots loading-xl"></span>
+        </div>
+        <section
+          id="news-container"
+          class="col-span-9 grid grid-cols-3 gap-3"
+        ></section>
         <aside class="col-span-3">
           <h3>Bookmark News</h3>
         </aside>
       </div>
     </section>
+
+    <!-- Script -->
+    <script src="./main.js"></script>
   </body>
 </html>
