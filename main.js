@@ -125,7 +125,7 @@ const showArticles = (articles) => {
 
     newsContainer.innerHTML += `
           <!-- Article - ${i + 1} -->
-          <article class="shadow-md border border-gray-300 rounded-lg overflow-hidden">
+          <article class="max-w-[288px] sm:max-w-full mx-auto sm:mx-0 shadow-md border border-gray-300 rounded-lg overflow-hidden">
             <figure>
               <img src="${srcset[5].url}" alt="${alt}" />
             </figure>
