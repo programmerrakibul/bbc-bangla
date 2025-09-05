@@ -1,16 +1,18 @@
 // Getting DOM Single/Multiple Elements
-const getEl = (selector, All = false) => {
-  return All
+const getEl = (selector, all = false) => {
+  return all
     ? document.querySelectorAll(selector)
     : document.querySelector(selector);
 };
 
-const clearContainer = (id) => {
-  if (id) id.innerHTML = "";
+const clearContainer = (element) => {
+  if (element) element.innerHTML = "";
 };
 
 const spinner = (bool) => {
   const spin = getEl("#spinner");
+
+  if (!spin) return;
 
   if (bool) {
     spin.classList.replace("hidden", "flex");
