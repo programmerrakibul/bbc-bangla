@@ -125,7 +125,7 @@ const showArticles = (articles) => {
 
     newsContainer.innerHTML += `
           <!-- Card - ${i + 1} -->
-          <div class="shadow-md border border-gray-300 rounded-lg overflow-hidden">
+          <article class="shadow-md border border-gray-300 rounded-lg overflow-hidden">
             <figure>
               <img src="${srcset[5].url}" alt="${alt}" />
             </figure>
@@ -137,7 +137,7 @@ const showArticles = (articles) => {
                 time ? time : "সময় খুজে পাওয়া যায়নি"
               }</span>
             </div>
-          </div>
+          </article>
     `;
   });
 };
