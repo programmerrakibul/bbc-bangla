@@ -125,12 +125,12 @@ const showArticles = (articles) => {
 
     newsContainer.innerHTML += `
           <!-- Article - ${i + 1} -->
-          <article class="max-w-[288px] sm:max-w-full mx-auto sm:mx-0 shadow-md border border-gray-300 rounded-lg overflow-hidden">
+          <article class="max-w-[288px] sm:max-w-full mx-auto sm:mx-0 shadow-md border border-gray-300 rounded-lg overflow-hidden cursor-pointer group">
             <figure>
               <img src="${srcset[5].url}" alt="${alt}" />
             </figure>
             <div class="p-3.5 space-y-1">
-              <h4 class="text-xl font-bold">${
+              <h4 class="text-xl font-bold group-hover:underline">${
                 title ? title : "শিরোনাম খুজে পাওয়া যায়নি"
               }</h4>
               <span class="text-sm font-semibold opacity-50">${
