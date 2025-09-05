@@ -170,7 +170,6 @@ const showArticleDetails = (article) => {
   const filteredContent = content
     .filter((con) => con !== highlightContent)
     .join("");
-  console.log(filteredContent);
 
   newsContainer.innerHTML = `
       <article class="col-span-full space-y-5">
@@ -195,6 +194,7 @@ const showArticleDetails = (article) => {
   `;
 };
 
+// Event Listener Articles Container
 newsContainer.addEventListener("click", (e) => {
   const target = e.target.closest(".article");
   if (target) {
