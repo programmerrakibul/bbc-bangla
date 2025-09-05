@@ -5,12 +5,15 @@ const getEl = (selector, all = false) => {
     : document.querySelector(selector);
 };
 
+// DOM Selector
 const newsContainer = getEl("#news-container");
 
+// Container Cleaner Function
 const clearContainer = (element) => {
   if (element) element.innerHTML = "";
 };
 
+// Spinner
 const spinner = () => {
   newsContainer.innerHTML = `
         <div class="col-span-full flex justify-center items-center">
@@ -34,6 +37,7 @@ const spinner = () => {
   }
 })();
 
+// Category Border Add/Remove Function
 const addBorderBottom = (id) => {
   const navLinks = getEl("#category-container li a", true);
 
