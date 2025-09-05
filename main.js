@@ -64,7 +64,7 @@ const loadArticles = async (id) => {
     }
   } catch (error) {
     console.error("Error fetching articles:", error);
-  } 
+  }
 };
 
 // Showing Categories
@@ -139,4 +139,3 @@ const showArticles = (articles) => {
 };
 
 loadArticles("main");
-
